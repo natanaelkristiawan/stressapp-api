@@ -19,6 +19,7 @@ const { MemberAuthGuard } = require('../src/member-auth/member-auth.guard');
 const { CmsMembersGuard } = require('../src/cms-members/cms-members.guard');
 const { AdminAuthService } = require('../src/admin-auth/admin-auth.service');
 const { Interest } = require('../src/entity/interest.entity');
+const { Member } = require('../src/entity/user-mimate.entity');
 const { Activity } = require('../src/entity/activity.entity');
 const dto = require('../src/interests/interests.dto');
 let rows = [],
@@ -62,6 +63,18 @@ const db = {
         findOne: async (_entity, options) => {
           assert.equal(options.lock.mode, 'pessimistic_write');
           return rows.find((row) => row.id === options.where.id);
+        },
+        getRepository: (entity) => {
+          assert.equal(entity, Member);
+          const memberBuilder = {
+            where: () => memberBuilder,
+            getMany: async () => [],
+          };
+          return { createQueryBuilder: () => memberBuilder };
+        },
+        delete: async (entity, criteria) => {
+          assert.equal(entity, Interest);
+          rows = rows.filter((row) => row.id !== criteria.id);
         },
         save: async (entity, row) => {
           if (entity === Activity) {
@@ -295,11 +308,23 @@ async function main() {
     assert.equal(memberOptions[0].id, rows[0].id);
     assert.equal(memberOptions[0].revision, undefined);
     assert.equal(memberOptions[0].createdAt, undefined);
+    // Permanent delete clears the row and audits the removal.
+    failAudit = false;
+    const removed = await service.remove(created.id, 3, 7);
+    assert.equal(removed.deleted, true);
+    assert.equal(
+      rows.some((row) => row.id === created.id),
+      false,
+    );
+    assert.equal(
+      audits.some((audit) => audit.action === 'interest-delete'),
+      true,
+    );
   } finally {
     await module.close();
   }
   console.log(
-    'PASS: catalog validation, Nest module/guard wiring, normalization, duplicate/stale conflicts, reactivation, audit rollback, safe list query (repository double).',
+    'PASS: catalog validation, Nest module/guard wiring, normalization, duplicate/stale conflicts, reactivation, permanent delete, audit rollback, safe list query (repository double).',
   );
 }
 main().catch((error) => {

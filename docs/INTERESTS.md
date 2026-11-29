@@ -27,6 +27,7 @@ Responses use the existing success envelope with `data`.
 | POST | `/cms-interests` | Required `name`, `description`, `categoryId` (nullable), `sortOrder`, `isActive`; returns created record (201) |
 | PUT | `/cms-interests/:id` | Full form fields plus required reviewed `revision`; returns updated record |
 | DELETE | `/cms-interests/:id` | JSON `{revision}`; deactivates and returns retained record |
+| DELETE | `/cms-interests/:id/permanent` | JSON `{revision}`; permanently deletes the record, clears the ID from members' `interestIds`, and returns `{id, deleted:true}` |
 | GET | `/cms-interest-categories` | `search`, `status`, `sortBy`, `sortOrder`, `page`, `pageSize`; returns `{items,total,page,pageSize}` |
 | GET | `/cms-interest-categories/options` | Active categories ordered by `sortOrder` then `id`; returns `{id,name,sortOrder}[]` |
 | GET | `/cms-interest-categories/:id` | Returns an active or inactive category |
@@ -59,7 +60,9 @@ revision inside a transaction, incrementing it on change. Already-inactive deact
 with the current revision is idempotent. Category deactivation is refused with 400
 while active interests still reference it, so move or deactivate those first.
 Audit metadata (actor, record ID, revision, action) is committed atomically; raw
-catalog text is excluded from activity middleware. There is no physical delete endpoint.
+catalog text is excluded from activity middleware. The default `DELETE` is a soft
+deactivation; `DELETE /permanent` is the only physical delete, and it also removes
+the ID from every member's `interestIds` so saved preferences stay valid.
 CMS-authored catalog text follows the existing admin policy; member forum moderation
 behavior is unchanged.
 

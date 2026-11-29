@@ -10,6 +10,7 @@ import { DataSource, EntityManager } from 'typeorm';
 import { Activity } from '../entity/activity.entity';
 import { InterestCategory } from '../entity/interest-category.entity';
 import { Interest } from '../entity/interest.entity';
+import { Member } from '../entity/user-mimate.entity';
 import {
   InterestInputDto,
   InterestListDto,
@@ -225,6 +226,31 @@ export class InterestsService {
       const saved = await manager.save(Interest, row);
       await this.audit(manager, saved, actorId, 'interest-deactivate');
       return interestView(saved);
+    });
+  }
+
+  /** Permanently deletes an interest and clears it from structured member selections. */
+  async remove(id: number, revision: number, actorId: number) {
+    return this.db.transaction(async (manager) => {
+      const row = await this.editable(manager, id, revision);
+      // Keep member preferences valid: drop the deleted ID from JSON selections.
+      const members = await manager
+        .getRepository(Member)
+        .createQueryBuilder('member')
+        .where('JSON_CONTAINS(member.interestIds, :interestId)', {
+          interestId: String(id),
+        })
+        .getMany();
+      for (const member of members) {
+        const nextIds = (member.interestIds ?? []).filter(
+          (value) => value !== id,
+        );
+        member.interestIds = nextIds;
+        await manager.save(Member, member);
+      }
+      await this.audit(manager, row, actorId, 'interest-delete');
+      await manager.delete(Interest, { id });
+      return { id, deleted: true };
     });
   }
 }

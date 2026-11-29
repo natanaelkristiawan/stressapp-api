@@ -78,4 +78,20 @@ export class InterestsController {
       ),
     };
   }
+
+  /** Permanently deletes a reviewed item and clears it from member selections. */
+  @Delete(':id/permanent')
+  async remove(
+    @Param() params: InterestIdDto,
+    @Body() input: InterestRevisionDto,
+    @Req() request: AdminRequest,
+  ) {
+    return {
+      data: await this.interests.remove(
+        params.id,
+        input.revision,
+        request.userData.id,
+      ),
+    };
+  }
 }
