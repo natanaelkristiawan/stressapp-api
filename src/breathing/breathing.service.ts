@@ -80,6 +80,7 @@ export class BreathingService implements OnModuleInit {
         'Mari pusatkan perhatian dan kembalikan ketenanganmu bersama TemuSOBAT. Pelajari cara kerja setiap latihan pernapasan dan dapatkan kiat yang membantu Anda berlatih. Pilihlah metode latihan pernapasan yang membuat Anda nyaman.',
       durationOptions: [1, 3, 5, 10],
       defaultDuration: 3,
+      voiceGuidanceEnabled: true,
     };
     await this.db.transaction(async (manager) => {
       await manager

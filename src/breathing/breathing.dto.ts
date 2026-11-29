@@ -4,6 +4,7 @@ import {
   ArrayMinSize,
   ArrayUnique,
   IsArray,
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -80,6 +81,7 @@ export class BreathingPageDto {
   @Max(30, { each: true })
   durationOptions: number[];
   @IsInt() @Min(1) @Max(30) defaultDuration: number;
+  @IsOptional() @IsBoolean() voiceGuidanceEnabled?: boolean;
 }
 export class StartBreathingDto {
   @IsString()
