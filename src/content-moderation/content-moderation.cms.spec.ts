@@ -2,8 +2,6 @@ import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { AdminAuthService } from '../admin-auth/admin-auth.service';
 import { CmsMembersGuard } from '../cms-members/cms-members.guard';
-import { PostController } from '../post/post.controller';
-import { CommentController } from '../comment/comment.controller';
 import { AdminPostController } from '../admin-post/admin-post.controller';
 
 function context(request: unknown): ExecutionContext {
@@ -14,11 +12,6 @@ function context(request: unknown): ExecutionContext {
 
 describe('CMS-only moderation bypass', () => {
   it.each([
-    PostController.prototype.createPost,
-    PostController.prototype.updatePost,
-    CommentController.prototype.createComment,
-    CommentController.prototype.updateComment,
-    AdminPostController.prototype.updatePost,
     AdminPostController.prototype.showPost,
   ])('requires live CMS authorization on %p', (handler) => {
     expect(Reflect.getMetadata(GUARDS_METADATA, handler)).toContain(

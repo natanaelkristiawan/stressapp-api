@@ -13,14 +13,10 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE_MIMATE,
-  // Exclude retired external users/vehicles; users remains the CMS table.
+  // Loads every mapped entity; retired external-user/vehicle entities are gone.
   entities: [
     ...readdirSync(join(__dirname, '../entity'))
-      .filter(
-        (file) =>
-          /\.entity\.(ts|js)$/.test(file) &&
-          !/^(user|vehicle|car)\.entity\./.test(file),
-      )
+      .filter((file) => /\.entity\.(ts|js)$/.test(file))
       .map((file) => join(__dirname, '../entity', file)),
   ],
   migrations: [join(__dirname, 'migrations/*{.ts,.js}')],

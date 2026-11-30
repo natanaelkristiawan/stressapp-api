@@ -2,7 +2,6 @@ import { ContentModerationModule } from '../content-moderation/content-moderatio
 import { Module } from '@nestjs/common';
 import { DirectMessageService } from './direct-message.service';
 import {
-  DirectMessageController,
   MemberChatsController,
 } from './direct-message.controller';
 import { Conversation } from 'src/entity/convertation.entity';
@@ -35,6 +34,6 @@ import { MemberAuthModule } from 'src/member-auth/member-auth.module';
     QueueModule,
   ],
   providers: [DirectMessageService],
-  controllers: [DirectMessageController, MemberChatsController],
+  controllers: [MemberChatsController],
 })
 export class DirectMessageModule {}

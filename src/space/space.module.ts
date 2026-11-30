@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { SpaceController } from './space.controller';
 import { SpaceService } from './space.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { SpaceEntity } from 'src/entity/space.entity';
@@ -17,7 +16,7 @@ import { PostModule } from 'src/post/post.module';
       TypeOrmModule.forFeature([SpaceEntity, UserMimateEntity, MemberSpaceEntity, PostEntity, TagsEntity, PostTagsEntity, AssetsEntity, UserFollowEntity], 'mimate'),
       PostModule,
     ],
-  controllers: [SpaceController],
+  controllers: [],
   providers: [SpaceService],
   exports: [SpaceService]
 

@@ -2,7 +2,6 @@ import { AdminAuthModule } from '../admin-auth/admin-auth.module';
 import { CmsMembersGuard } from '../cms-members/cms-members.guard';
 import { ContentModerationModule } from '../content-moderation/content-moderation.module';
 import { Module } from '@nestjs/common';
-import { CommentController } from './comment.controller';
 import { CommentService } from './comment.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PostEntity } from 'src/entity/post.entity';
@@ -29,7 +28,7 @@ import { CommentReactionEntity } from 'src/entity/comment-reaction.entity';
     QueueModule,
     ActivityModule,
   ],
-  controllers: [CommentController],
+  controllers: [],
   providers: [CmsMembersGuard, CommentService],
   exports: [CommentService],
 })

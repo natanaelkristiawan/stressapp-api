@@ -3,7 +3,6 @@ import { ArgumentsHost, Logger } from '@nestjs/common';
 import { Repository } from 'typeorm';
 import * as sharp from 'sharp';
 import { AssetsEntity } from '../entity/asset.entity';
-import { UserMimateEntity } from '../entity/user-mimate.entity';
 import { AllExceptionsFilter } from '../common/filters/http-exception.filter';
 import { UploadService } from './upload.service';
 
@@ -17,7 +16,6 @@ describe('shared upload failure diagnostics', () => {
       const save = jest.fn();
       const service = new UploadService(
         { save } as unknown as Repository<AssetsEntity>,
-        {} as Repository<UserMimateEntity>,
       );
       const buffer = await sharp({
         create: { width: 2, height: 2, channels: 3, background: 'red' },
@@ -85,7 +83,6 @@ describe('shared upload failure diagnostics', () => {
         const save = jest.fn(async (asset) => ({ ...asset, id: 1 }));
         const service = new UploadService(
           { save, update: jest.fn() } as unknown as Repository<AssetsEntity>,
-          {} as Repository<UserMimateEntity>,
         );
         const buffer = Buffer.alloc(24);
         buffer.writeUInt32BE(24, 0);

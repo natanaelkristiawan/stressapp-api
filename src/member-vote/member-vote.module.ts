@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bullmq';
 import { MemberVoteService } from './member-vote.service';
-import { MemberVoteController } from './member-vote.controller';
 import { VoteTotalsProcessor } from './vote-totals.processor';
 import { VoteMemberEntity } from 'src/entity/vote-member.entity';
 import { PostEntity } from 'src/entity/post.entity';
@@ -19,6 +18,6 @@ import { UserMimateEntity } from 'src/entity/user-mimate.entity';
   ],
   exports:[MemberVoteService],
   providers: [MemberVoteService, VoteTotalsProcessor],
-  controllers: [MemberVoteController],
+  controllers: [],
 })
 export class MemberVoteModule {}

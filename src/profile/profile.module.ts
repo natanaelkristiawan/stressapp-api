@@ -3,7 +3,6 @@ import { Module } from '@nestjs/common';
 import {
   MemberFriendsController,
   MemberProfileController,
-  ProfileController,
 } from './profile.controller';
 import { ProfileService } from './profile.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -36,7 +35,6 @@ import { MemberAuthModule } from 'src/member-auth/member-auth.module';
     MemberVoteModule
   ],
   controllers: [
-    ProfileController,
     MemberFriendsController,
     MemberProfileController,
   ],

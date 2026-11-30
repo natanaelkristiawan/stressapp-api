@@ -1,7 +1,6 @@
 import { LeaderboardModule } from 'src/leaderboard/leaderboard.module';
 import { Module } from '@nestjs/common';
 import { QuestService } from './quest.service';
-import { QuestController } from './quest.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Quest } from 'src/entity/quest.entity';
 import { QuestPoint } from 'src/entity/quest-point.entity';
@@ -24,7 +23,7 @@ import { AdminSettingModule } from 'src/admin-setting/admin-setting.module';
     AdminSettingModule
   ],
   providers: [QuestService],
-  controllers: [QuestController],
+  controllers: [],
   exports: [QuestService]
 })
 export class QuestModule { }

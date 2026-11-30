@@ -17,17 +17,12 @@ import {
   AdminSpaceDeleteDto,
 } from './dtos/admin-space.dto';
 import { Datatable, DataSpace } from './interfaces/datatable.interface';
-import { AdminPostListDto } from 'src/admin-post/dtos/admin-post.dto';
-import { AdminPostService } from 'src/admin-post/admin-post.service';
-// datatables
-import { Datatable as DatatablePost } from 'src/admin-post/interfaces/datatable.interface';
 
 @Injectable()
 export class AdminSpaceService {
   constructor(
     @InjectRepository(SpaceEntity, 'mimate')
     private spaceRepository: Repository<SpaceEntity>,
-    private adminPostService: AdminPostService,
   ) {}
 
   // get all space
@@ -86,26 +81,7 @@ export class AdminSpaceService {
   }
 
   // get post by space id
-  async getPostBySpaceId(
-    dto: AdminPostListDto,
-    spaceId: number,
-  ): Promise<DatatablePost> {
-    return this.adminPostService.getPost(dto, spaceId);
-  }
-
   // get post highlight by space id
-  async getPostHighlightBySpaceId(spaceId?: number): Promise<DatatablePost> {
-    const dto = {
-      page: 1,
-      limit: 100,
-      search: '',
-      start_date: undefined,
-      end_date: undefined,
-    };
-
-    return this.adminPostService.getPost(dto, spaceId, true);
-  }
-
   // create space
   async createSpace(dto: AdminSpaceCreateDto): Promise<DataSpace> {
     const { name, description, image, banner, is_dealer } = dto;

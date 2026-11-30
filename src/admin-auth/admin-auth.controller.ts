@@ -1,5 +1,5 @@
-import { BadRequestException, Body, Controller, Get, Post, Req, UnauthorizedException } from '@nestjs/common';
-import { ChangePasswordDto, LoginDto } from './dtos/auth.dto';
+import { Body, Controller, Get, Post, Req, UnauthorizedException } from '@nestjs/common';
+import { LoginDto } from './dtos/auth.dto';
 import { JwtService } from '@nestjs/jwt';
 import { AdminAuthService } from './admin-auth.service';
 import { GlobalResponse } from 'src/interfaces/global.interface';
@@ -59,21 +59,4 @@ export class AdminAuthController {
         return { message: 'Current admin', data: { user: await this.adminAuthService.currentAdmin(req.userData.id) } };
     }
 
-    @Post('change-password')
-    @ApiOperation({ summary: 'Change password' })
-    @ApiResponse({ status: 200, description: 'Password changed successfully', example:{}})
-    @ApiBearerAuth('access-token')
-    async changePassword(@Body() changePasswordDto: ChangePasswordDto, @Req() req: any): Promise<GlobalResponse<{ message: string }>> {
-        // change password
-        let user = req['userData']
-
-
-        const data = await this.adminAuthService.changePassword(changePasswordDto, user.id);
-
-        // return data
-        return {
-            message: 'Password changed successfully',
-            data: data,
-        }
-    }
 }

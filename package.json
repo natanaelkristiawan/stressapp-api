@@ -21,6 +21,8 @@
     "seed": "ts-node -r tsconfig-paths/register src/database/seeds/run-seed.ts",
     "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
     "typeorm:ds": "npm run typeorm -- -d src/database/data-source.ts",
+    "migration:run": "npm run typeorm:ds migration:run",
+    "migration:revert": "npm run typeorm:ds migration:revert",
     "seed:admin": "ts-node -r tsconfig-paths/register src/database/seeds/run-admin-seed.ts",
     "seed:game": "ts-node -r tsconfig-paths/register src/database/seeds/run-game-seed.ts",
     "seed:notification-templates": "ts-node -r tsconfig-paths/register src/database/seeds/run-notification-template-seed.ts",

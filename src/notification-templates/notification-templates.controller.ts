@@ -33,12 +33,6 @@ export class NotificationTemplatesController {
   }
 
   /** Returns the current reviewed text and revision for one category. */
-  @Get(':type')
-  @Header('Cache-Control', 'private, no-store')
-  async detail(@Param() params: NotificationTemplateTypeDto) {
-    return { data: await this.templates.detail(params.type) };
-  }
-
   /** Replaces one automatic template; this operation never sends a notification. */
   @Put(':type')
   @Header('Cache-Control', 'private, no-store')

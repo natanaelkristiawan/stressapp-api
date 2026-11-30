@@ -17,7 +17,6 @@ import Redis from 'ioredis';
 import { RedisService } from '@liaoliaots/nestjs-redis';
 import { UserMimateEntity } from 'src/entity/user-mimate.entity';
 import { UserAdmin } from 'src/entity/user-admin.entity'
-import { OlympicService } from './olympic.service';
 @Injectable()
 export class ActivityService {
     private redis: Redis; // Configure as needed
@@ -44,7 +43,6 @@ export class ActivityService {
 
         private readonly questService: QuestService,
         private readonly redisService: RedisService,
-        private readonly olympicService: OlympicService,
 
         // USER ADMIN ENTITY
         @InjectRepository(UserAdmin, 'mimate')
@@ -130,21 +128,6 @@ export class ActivityService {
 
         // save activity
         await this.activityRepository.save(activity)
-
-
-
-        // olympic campaign
-        // if (targetType === 'post' && action === 'create') {
-        //     await this.olympicService.injectPointPost(postId, userId);
-        // }
-
-        // if (targetType === 'comment' && action === 'create') {
-        //     await this.olympicService.injectPointComment(postId, userId, commentId);
-        // }
-
-        // if (targetType === 'reaction' && action === 'create') {
-        //     await this.olympicService.injectPointReaction(postId, userId, commentId, reactionId);
-        // }
 
         // check if target is comment
         if (targetType === 'comment' && action === 'create') {

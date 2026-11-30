@@ -9,7 +9,6 @@ import { ContentModerationModule } from '../content-moderation/content-moderatio
 import { Module } from '@nestjs/common';
 import { PostService } from './post.service';
 import { VoteService } from './vote.service';
-import { PostController } from './post.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserMimateEntity } from 'src/entity/user-mimate.entity';
 import { PostEntity } from 'src/entity/post.entity';
@@ -65,6 +64,6 @@ import { MemberVoteModule } from 'src/member-vote/member-vote.module';
     PostService,
     VoteService,
   ],
-  controllers: [PostController, MemberContentController],
+  controllers: [MemberContentController],
 })
 export class PostModule {}

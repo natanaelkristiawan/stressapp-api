@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ReactionController } from './reaction.controller';
 import { ReactionService } from './reaction.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ReactionEntity } from 'src/entity/reaction.entity';
@@ -14,7 +13,7 @@ import { UserFollowEntity } from 'src/entity/user-follow.entity';
     ActivityModule,
     QueueModule,
   ],
-  controllers: [ReactionController],
+  controllers: [],
   providers: [ReactionService],
   exports: [ReactionService],
 })

@@ -204,13 +204,7 @@ export class Member {
 
 
     @Column({ nullable: true})
-    profilePictureUrl_bak?: string;
-
-    @Column({ nullable: true})
     profilePictureUrl_new?: string;
-
-    @Column({ nullable: true})
-    quiz_winner?: number;
 }
 // Compatibility export: one mapped entity, not a second identity table.
 export { Member as UserMimateEntity };

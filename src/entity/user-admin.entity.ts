@@ -20,12 +20,6 @@ export class UserAdmin {
   password: string;
 
   @Column({nullable:true})
-  salt: string;
-
-  @Column({ nullable: true })
-  remember_token: string;
-
-  @Column({ nullable: true })
   created_at: Date;
 
   @Column({ nullable: true })

@@ -39,12 +39,6 @@ export class ConversationCardsController {
   }
 
   /** Returns every active card for category assignment selects. */
-  @Get('options')
-  @Header('Cache-Control', 'private, no-store')
-  async options() {
-    return { data: await this.cards.listActive() };
-  }
-
   /** Returns one card, including inactive records. */
   @Get(':id')
   @Header('Cache-Control', 'private, no-store')

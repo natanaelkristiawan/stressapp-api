@@ -67,16 +67,13 @@ import { ReactionModule } from './reaction/reaction.module';
 import { PostReportModule } from './post-report/post-report.module';
 import { PostReport } from './entity/post-report.entity';
 import { CommonModule } from './common/common.module';
-import { SearchModule } from './search/search.module';
 import { ActivityModule } from './activity/activity.module';
 import { ActivityMiddleware } from './middleware/activity.middleware';
 import { Activity } from './entity/activity.entity';
 import { BullModule } from '@nestjs/bullmq';
 import { QueueModule } from './queue/queue.module';
 import { AdminDashboardModule } from './admin-dashboard/admin-dashboard.module';
-import { CommentReactionModule } from './comment-reaction/comment-reaction.module';
 import { CommentReactionEntity } from './entity/comment-reaction.entity';
-import { AdminUserModule } from './admin-user/admin-user.module';
 import { RequestLogModule } from './request-log/request-log.module';
 import { RequestLogEntity } from './entity/log.entity';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
@@ -91,20 +88,10 @@ import { QuestBackup } from './entity/quest-backup.entity';
 import { QuestBackupLog } from './entity/quest-backup-log.entity';
 import { AdminAuthModule } from './admin-auth/admin-auth.module';
 import { AdminPostModule } from './admin-post/admin-post.module';
-import { AdminTagModule } from './admin-tag/admin-tag.module';
 import { AdminSpaceModule } from './admin-space/admin-space.module';
-import { AdminStaffModule } from './admin-staff/admin-staff.module';
 import { UserAdmin } from './entity/user-admin.entity';
-import { Highlight } from './entity/highlights.entity';
-import { HighlightModule } from './highlight/highlight.module';
 import { MailerModule } from '@nestjs-modules/mailer';
-import { MailModule } from './mail/mail.module';
-import { TagModule } from './tag/tag.module';
-import { AdminHighlightModule } from './admin-highlight/admin-highlight.module';
-import { AdminPostTrendingModule } from './admin-post-trending/admin-post-trending.module';
-import { AdminPostReportModule } from './admin-post-report/admin-post-report.module';
 import { MoengageModule } from './moengage/moengage.module';
-import { Visitor } from './entity/visitor.entity';
 import { VoteEntity } from './entity/vote.entity';
 import { VoteMemberEntity } from './entity/vote-member.entity';
 import { MemberVoteModule } from './member-vote/member-vote.module';
@@ -118,8 +105,6 @@ import { Game } from './entity/game.entity';
 import { GameStep } from './entity/game-step.entity';
 import { MemberGameProgress } from './entity/member-game-progress.entity';
 import { MemberGameSubmission } from './entity/member-game-submission.entity';
-import { WinnerModule } from './winner/winner.module';
-import { HofModule } from './hof/hof.module';
 import { CronModule } from './cron/cron.module';
 
 
@@ -140,9 +125,12 @@ import { CronModule } from './cron/cron.module';
       database: process.env.DB_DATABASE_MIMATE,
       entities: [NotificationEvent, NotificationTemplate, MemberNotification, Interest, InterestCategory, ConversationCard, PsychologistLocation, BreathingExercise, BreathingPage, BreathingSession, MemberPushDevice, AssessmentVersion, AssessmentSettings, MemberAssessment, MemberAssessmentFollowUp, MoodEntryEntity, Member, MemberOtp, MemberSession, PostEntity, TagsEntity, PostTagsEntity, AssetsEntity,
         SpaceEntity, ReactionEntity, MemberSpaceEntity, Conversation, Message, UserFollowEntity,
-        CommentEntity, PostReport, Activity, CommentReactionEntity, RequestLogEntity, Quest, QuestDetail, QuestPoint, QuestPointDetail, UserAdmin, Highlight, Visitor, VoteEntity, VoteMemberEntity, QuestBackup, QuestBackupLog, SettingEntity, LogLastActiveManual, HofList, CampaignWinner,
+        CommentEntity, PostReport, Activity, CommentReactionEntity, RequestLogEntity, Quest, QuestDetail, QuestPoint, QuestPointDetail, UserAdmin, VoteEntity, VoteMemberEntity, QuestBackup, QuestBackupLog, SettingEntity, LogLastActiveManual, HofList, CampaignWinner,
         GameLevel, Game, GameStep, MemberGameProgress, MemberGameSubmission], // Your entities
-      synchronize: true, // User-approved development schema synchronization
+      // Production relies on migrations; development may opt into schema sync.
+      synchronize: process.env.DB_SYNCHRONIZE
+        ? process.env.DB_SYNCHRONIZE === 'true'
+        : process.env.NODE_ENV !== 'production',
 
     }),
 
@@ -204,12 +192,9 @@ import { CronModule } from './cron/cron.module';
     ReactionModule,
     PostReportModule,
     CommonModule,
-    SearchModule,
     ActivityModule,
     QueueModule,
     AdminDashboardModule,
-    CommentReactionModule,
-    AdminUserModule,
     CmsMembersModule,
     InterestsModule,
     MemberInterestsModule,
@@ -223,15 +208,7 @@ import { CronModule } from './cron/cron.module';
     QuestModule,
     AdminAuthModule,
     AdminPostModule,
-    AdminTagModule,
     AdminSpaceModule,
-    AdminStaffModule,
-    HighlightModule,
-    MailModule,
-    TagModule,
-    AdminHighlightModule,
-    AdminPostTrendingModule,
-    AdminPostReportModule,
     RedisModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -269,8 +246,6 @@ import { CronModule } from './cron/cron.module';
     MoengageModule,
     MemberVoteModule,
     AdminSettingModule,
-    WinnerModule,
-    HofModule,
     CronModule,
 
   ],
