@@ -41,7 +41,6 @@ import {
   MemberRequest,
 } from 'src/member-auth/member-auth.guard';
 import { MemberAuthService } from 'src/member-auth/member-auth.service';
-@Controller('direct-message')
 @ApiTags('CHATS')
 @ApiBearerAuth('access-token')
 @Controller('me/chats')

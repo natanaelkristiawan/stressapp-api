@@ -1,5 +1,5 @@
 import { Test } from '@nestjs/testing';
-import { MODULE_METADATA } from '@nestjs/common/constants';
+import { MODULE_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { getQueueToken } from '@nestjs/bullmq';
 import { ConfigService } from '@nestjs/config';
@@ -12,8 +12,14 @@ import {
 } from '../content-moderation/content-moderation.service';
 import { DirectMessageModule } from './direct-message.module';
 import { DirectMessageService } from './direct-message.service';
+import { MemberChatsController } from './direct-message.controller';
 
 describe('Chat moderation wiring', () => {
+  it('serves member chats on /me/chats only', () => {
+    expect(Reflect.getMetadata(PATH_METADATA, MemberChatsController)).toBe(
+      'me/chats',
+    );
+  });
   it('resolves the real moderation dependency exported to the chat service', async () => {
     const imports: unknown[] = Reflect.getMetadata(
       MODULE_METADATA.IMPORTS,
